@@ -1,0 +1,5 @@
+To simply run the algorithm, the easiest way is definitely to run a binary from the [release](https://github.com/samuelstjean/nlsam/releases) section as you won't need to install python or anything else.
+
++ If you want to play around with the code though, you will need to get a python distribution and some other stuff. For starters, grabbing a complete distribution such as [Anaconda](https://www.continuum.io/downloads#_windows) is the easiest way to go.
+
++ You will also need a compiler for windows. If you download the python 2.7 package, you can install a lightweight version of [Visual C++ Compiler for python 2.7](https://www.microsoft.com/en-us/download/details.aspx?id=44266). If you would like to install python, you will need to install the full visual studio appropriate for your version of python as explained [here](https://wiki.python.org/moin/WindowsCompilers). Do note that both python 2.7 or 3 with work, but python 2.7 is much easier and faster to set up currently.
