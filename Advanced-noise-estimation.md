@@ -1,4 +1,4 @@
-## Advanced techniques for estimating degrees of freedoms in a non central chi distribution
+## Advanced techniques for estimating degrees of freedom in a non central chi distribution
 
 This section is mostly personal recommendations based on some literature, stuff I have played with
 and stuff I have seen in MR physics classes. It is probably not exhaustive nor perfectly accurate,
