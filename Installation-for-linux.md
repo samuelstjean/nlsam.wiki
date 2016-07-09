@@ -32,7 +32,7 @@ will grab all the required dependencies. If you encounter some errors (e.g. cyth
 python setup.py install --user
 ```
 
-Now you can run the main script from your terminal if ~/.local/bin/ is in your $PATH variable.
+Now you can run the main script from your terminal if ~/.local/bin/ is in your $PATH.
 
 You may also build the extension (e.g. you prefer a local git clone instead of installing stuff) and add the library to your $PYTHONPATH.
 
