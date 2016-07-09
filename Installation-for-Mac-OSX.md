@@ -1,6 +1,8 @@
 # Installation for Mac OSX
 
-As I unfortunately do not own a mac for testing, this is some guidelines which might help you get some dependencies. In case the instalation instructions do not work, here are some dependencies specific to Mac OSX which are required.
+As I unfortunately do not own a mac for testing, this is some guidelines which might help you get some dependencies. In case the installation instructions do not work, here are some dependencies specific to Mac OSX which are required.
+
+## Python prerequisite
 
 + Fortunately, OSX El capitan (10.11) should come with it's own python 2.7 and everything. If not, [Anaconda](https://www.continuum.io/downloads#_macosx) will get you an easy way to install it.
 
@@ -17,3 +19,20 @@ or
 ~~~bash
 port install gsl
 ~~~  
+
+## Installing nlsam
+
+Get a [release archive](https://github.com/samuelstjean/nlsam/releases) and run at the root of the folder.
+
+```shell
+pip install -r requirements.txt --user --process-dependency-links
+python setup.py install --user
+```
+
+Now you can run the main script from your terminal.
+
+You may also build the extension (e.g. you prefer a local git clone instead of installing stuff) and add the library to your $PYTHONPATH.
+
+```shell
+python setup.py build_ext --inplace
+```
