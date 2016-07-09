@@ -28,6 +28,8 @@ will grab all the required dependencies. If you encounter some errors (e.g. cyth
 
 ## Installing nlsam itself
 
+Get a [release archive](https://github.com/samuelstjean/nlsam/releases) and run at the root of the folder.
+
 ```shell
 python setup.py install --user
 ```
