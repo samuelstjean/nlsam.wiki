@@ -1,0 +1,27 @@
+For a linux installation, you should find everything you need in your package manager. These are the gcc compilers, the GSL lib development headers, python headers and a blas/lapack implementation such as atlas/openblas intel mkl/etc. 
+
+## Debian/Ubuntu and derivatives
+
+```shell
+sudo apt-get install build-essential libgsl0-dev python-dev libopenblas-dev libopenblas-base liblapack-dev
+```
+
+## Red hat/CentOS/Fedora and derivatives
+
+```shell
+sudo yum install python-devel atlas-devel blas-devel lapack-devel gsl-devel gcc gcc-c++ gcc-gfortran
+```
+Of course feel free to use your favorite blas/lapack implementation (such as intel MKL),
+but I got 5x faster runtimes out of openblas vs atlas for NLSAM just by switching libraries.
+
+## Installing the python dependencies
+
+For the python dependencies themselves, I recommend a fresh pip install since versions from the repositories tend to get old quite fast. You will need numpy, scipy, cython, cython-gsl, nibabel, dipy and spams. 
+
+If you have a working python setup already, in the folder where you unzipped the nlsam archive
+
+```shell
+pip install -r requirements.txt --user --process-dependency-links
+```
+
+will grab all the required dependencies. If you encounter some errors (e.g. cython needs to be installed for cython-gsl to install itself, spams needs numpy), simply install the missing dependent package with pip first and continue the installation afterwards. 
