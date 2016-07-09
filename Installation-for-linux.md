@@ -1,12 +1,13 @@
 For a linux installation, you should find everything you need in your package manager. These are the gcc compilers, the GSL lib development headers, python headers and a blas/lapack implementation such as atlas/openblas intel mkl/etc. 
 
-## Debian/Ubuntu and derivatives
+## Getting linear algebras dependencies 
+### Debian/Ubuntu and derivatives
 
 ```shell
 sudo apt-get install build-essential libgsl0-dev python-dev libopenblas-dev libopenblas-base liblapack-dev
 ```
 
-## Red hat/CentOS/Fedora and derivatives
+### Red hat/CentOS/Fedora and derivatives
 
 ```shell
 sudo yum install python-devel atlas-devel blas-devel lapack-devel gsl-devel gcc gcc-c++ gcc-gfortran
@@ -25,3 +26,17 @@ pip install -r requirements.txt --user --process-dependency-links
 ```
 
 will grab all the required dependencies. If you encounter some errors (e.g. cython needs to be installed for cython-gsl to install itself, spams needs numpy), simply install the missing dependent package with pip first and continue the installation afterwards. 
+
+## Installing nlsam itself
+
+```shell
+python setup.py install --user
+```
+
+Now you can run the main script from your terminal if ~/.local/bin/ is in your $PATH variable.
+
+You may also build the extension (e.g. you prefer a local git clone instead of installing stuff) and add the library to your $PYTHONPATH.
+
+```shell
+python setup.py build_ext --inplace
+```
