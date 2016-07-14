@@ -21,7 +21,7 @@ but I got 5x faster runtimes out of openblas vs atlas for NLSAM just by switchin
 
 For the python dependencies themselves, I recommend a fresh pip install since versions from the repositories tend to get old quite fast. You will need numpy, scipy, cython, cython-gsl, nibabel, dipy and spams. 
 
-If you have a working python setup already, in the folder where you unzipped the nlsam archive
+Get a [release archive](https://github.com/samuelstjean/nlsam/releases) and in the folder where you unzipped the nlsam archive
 
 ```shell
 pip install -r requirements.txt --user --process-dependency-links
@@ -31,7 +31,7 @@ will grab all the required dependencies. If you encounter some errors (e.g. cyth
 
 ## Installing nlsam itself
 
-Get a [release archive](https://github.com/samuelstjean/nlsam/releases) and run at the root of the folder.
+Run at the root of the folder.
 
 ```shell
 python setup.py install --user
