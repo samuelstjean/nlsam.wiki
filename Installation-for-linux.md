@@ -11,6 +11,9 @@ sudo apt-get install build-essential libgsl0-dev python-dev libopenblas-dev libo
 ```shell
 sudo yum install python-devel atlas-devel blas-devel lapack-devel gsl-devel gcc gcc-c++ gcc-gfortran
 ```
+
+If you are using an older distribution (such as CentOS 6), you will want to grab a more recent gsl version such as 1.15 from over [here](ftp://ftp.gnu.org/gnu/gsl/) and compile it yourself.
+
 Of course feel free to use your favorite blas/lapack implementation (such as intel MKL),
 but I got 5x faster runtimes out of openblas vs atlas for NLSAM just by switching libraries.
 
