@@ -20,13 +20,13 @@ Go grab a [release archive](https://github.com/samuelstjean/nlsam/releases) and 
 ```shell
 pip install https://github.com/samuelstjean/spams-python/releases/download/0.1/spams-2.4-cp27-none-win_amd64.whl
 pip install -r requirements.txt --user --process-dependency-links
-python setup.py install --user
+pip install -e .
 ```
 
 Now you can run the main script from your terminal.
 
-You may also build the extension (e.g. you prefer a local git clone instead of installing stuff) and add the library to your $PYTHONPATH.
+You may also build and install the extension (e.g. you prefer a local git clone instead of installing stuff) with
 
 ```shell
-python setup.py build_ext --inplace
+pip install -e .
 ```
