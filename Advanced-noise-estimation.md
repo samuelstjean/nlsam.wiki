@@ -35,8 +35,8 @@ relevant parameters based on constructing synthetic noise maps for those
 interested in trying another method.
 
 As a final tl;dr advice, some other studies have found that for GRAPPA reconstruction,
-with a 8 channels head coils N=4 [4] (that's what we use in Sherbrooke also
-for the 1.5T Siemens scanner with a 12 channels head coil)
+with a 8 channels head coils N=4 [4] \(that's what we use in Sherbrooke also
+for the 1.5T Siemens scanner with a 12 channels head coil\)
 works well and for a 32 channels head coils [5], a value around N=9 seems to work
 (remember that N varies spatially, but it seems to be fairly homogeneous/vary slowly).
 The authors of [6] also indicates that in
