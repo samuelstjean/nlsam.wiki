@@ -4,12 +4,14 @@ This section is mostly personal recommendations based on some literature, stuff 
 and stuff I have seen in MR physics classes. It is probably not exhaustive nor perfectly accurate,
 but should give the interested reader a feeling of what is happening and why.
 
+### The problem
+
 Noise estimation in MR highly depends on
 the reconstruction algorithm implemented by your vendor [1]. Unfortunately,
 due to interference between adjacent receiver coils as used in modern parallel imaging
 (i.e. pretty much always unless you are doing fancy specialized acquisitions),
 the real noise distribution is slightly different than a pure Rician or
-Noncentral chi distribution [2]. 
+Noncentral chi distribution [2,3]. 
 
 It is still possible to estimate the distribution,
 but the values of the 'standard deviation' and degrees of freedom of that distribution
@@ -19,32 +21,39 @@ which are probably hard to acquire if you do not have a friendly MR physicist at
 The authors of [2] still offer a way to do a blind estimation of these values for
 those interested to dig a bit more.
 
+### Why it is hard to find a surefire correction method
+
 Also based on my MR physics class understanding, due to the way the (closed source)
 algorithm in each vendor's scanner software work, they are likely to discard
 the signal coming from far away receiver elements from the imaged body region.
 As an example, near the top of the head, the coil elements placed near the neck are very likely to measure
 little relevant signal and mostly contribute noise. 
 
-As such, they will likely be discarded from the k-space reconstruction 
-for this region, thus making the noise distribution vary in
-nature across the image space and have a lower value N than the real number of coils in
-your antenna.
+This means that during the k-space reconstruction, the signal
+contribution from these coils will get thrown away, and thus the number of effectively used coils will vary per region and will be lower than the number of coils on you receiver array. Add noise correlation into that 
+due to electrical interference and proximity of your receiver elements, and you are looking at some (hard ot figure out) distribution which is different from what you expect according to the theory.
 
-The authors of [3] also provided another way to estimate those
+### What other people suggest
+
+The authors of [4] also provided another way to estimate those
 relevant parameters based on constructing synthetic noise maps for those
 interested in trying another method.
 
 As a final tl;dr advice, some other studies have found that for GRAPPA reconstruction,
-with a 8 channels head coils N=4 [4] \(that's what we use in Sherbrooke also
+with a 8 channels head coils N=4 [5] \(that's what we use in Sherbrooke also
 for the 1.5T Siemens scanner with a 12 channels head coil\)
-works well and for a 32 channels head coils [5], a value around N=9 seems to work
+works well and for a 32 channels head coils [6], a value around N=9 seems to work
 (remember that N varies spatially, but it seems to be fairly homogeneous/vary slowly).
-The authors of [6] also indicates that in
+The authors of [7] also indicates that in
 the worst case, using N=1 for Rician noise is better than doing nothing.
+
+### Take home message
 
 In all cases, the take home message would be that estimating the real value for N
 is still challenging, but it will most likely be lower than the number of coils present on 
 your receiver coil due to the way MRI scanners reconstruct and combine images.
+
+## References
 
 [1] Dietrich, O., Raya, J. G., Reeder, S. B., Ingrisch, M., Reiser, M. F., & Schoenberg, S. O. (2008).
 Influence of multichannel combination, parallel imaging and other reconstruction
@@ -54,19 +63,21 @@ techniques on MRI noise characteristics. Magnetic Resonance Imaging
 Noise estimation in parallel MRI: GRAPPA and SENSE.
 Magnetic resonance imaging
 
-[3] Veraart, J., Rajan, J., Peeters, R. R., Leemans, A., Sunaert, S., & Sijbers, J. (2013).
+[3] Constantinides, C. D., Atalar, E., & McVeigh, E. R. (1997). Signal-to-Noise Measurements in Magnitude Images from NMR Phased Arrays. Magnetic Resonance in Medicine, 38(5), 852–857.
+
+[4] Veraart, J., Rajan, J., Peeters, R. R., Leemans, A., Sunaert, S., & Sijbers, J. (2013).
 Comprehensive framework for accurate diffusion MRI parameter estimation.
 Magnetic Resonance in Medicine
 
-[4] Brion, V., Poupon, C., Riff, O., Aja-Fernández, S., Tristán-Vega, A., Mangin, J.-F., … Poupon, F. (2013).
+[5] Brion, V., Poupon, C., Riff, O., Aja-Fernández, S., Tristán-Vega, A., Mangin, J.-F., … Poupon, F. (2013).
 Noise correction for HARDI and HYDI data obtained with multi-channel coils and sum
 of squares reconstruction: an anisotropic extension of the LMMSE.
 Magnetic Resonance Imaging
 
-[5] Varadarajan, D., & Haldar, J. (2015).
+[6] Varadarajan, D., & Haldar, J. (2015).
 A Majorize-Minimize Framework for Rician and Non-Central Chi MR Images.
 IEEE Transactions on Medical Imaging
 
-[6] Becker, S. M. A., Tabelow, K., Mohammadi, S., Weiskopf, N., & Polzehl, J. (2014).
+[7] Becker, S. M. A., Tabelow, K., Mohammadi, S., Weiskopf, N., & Polzehl, J. (2014).
 Adaptive smoothing of multi-shell diffusion weighted magnetic resonance data by msPOAS.
 NeuroImage
