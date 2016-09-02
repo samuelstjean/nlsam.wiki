@@ -69,7 +69,7 @@ Magnetic resonance imaging
 Comprehensive framework for accurate diffusion MRI parameter estimation.
 Magnetic Resonance in Medicine
 
-[5] Brion, V., Poupon, C., Riff, O., Aja-Fernández, S., Tristán-Vega, A., Mangin, J.-F., … Poupon, F. (2013).
+[5] Brion, V., Poupon, C., Riff, O., Aja-Fernández, S., Tristán-Vega, A., Mangin, J.-F., Le Bihan D, Poupon, F. (2013).
 Noise correction for HARDI and HYDI data obtained with multi-channel coils and sum
 of squares reconstruction: an anisotropic extension of the LMMSE.
 Magnetic Resonance Imaging
