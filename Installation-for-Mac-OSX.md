@@ -4,7 +4,7 @@ As I unfortunately do not own a mac for testing, this is some guidelines which m
 
 ## Python prerequisite
 
-+ Fortunately, OSX El capitan (10.11) should come with it's own python 2.7 and everything. If not, [Anaconda](https://www.continuum.io/downloads#_macosx) will get you an easy way to install it.
++ While some versions come with their own python, it seems [discouraged to use it](https://github.com/MacPython/wiki/wiki/Which-Python) and people suggest to use another distribution. For example, [Anaconda](https://www.continuum.io/downloads#_macosx) will get you an easy way to install it.
 
 + You will also need a compiler (which might be already the case). If not, people suggest getting [XCode](https://developer.apple.com/xcode/download/) from the app store.
 
