@@ -1,6 +1,6 @@
 # Installation for Mac OSX
 
-As I unfortunately do not own a mac for testing, this is some guidelines which might help you get some dependencies. In case the installation instructions do not work, here are some dependencies specific to Mac OSX which are required.
+As I unfortunately do not own a mac for testing, here are some guidelines which might help you get started.
 
 ## Python prerequisite
 
@@ -16,16 +16,6 @@ As I unfortunately do not own a mac for testing, this is some guidelines which m
 brew install gsl
 ~~~  
 
-## Installing spams
-
-You will also need to grab a build of spams (which is automatically downloaded when building nlsam). As it uses openmp, you will thus need an openmp compliant build of gcc, which can be installed with
-
-~~~bash
-brew reinstall gcc --without-multilib
-~~~ 
-
-Compiling with homebrew takes around 1 hour, but you could also remove the -fopenmp compile option from the spams setup.py at line 13 and line 19 to just build it without multi-threading support (though I do not recommend that if you can avoid it for speed consideration as compiling gcc is a one time process only).
-
 ## Installing nlsam
 
 Get a [release archive](https://github.com/samuelstjean/nlsam/releases) and run at the root of the folder.
@@ -34,6 +24,10 @@ Get a [release archive](https://github.com/samuelstjean/nlsam/releases) and run 
 pip install -r requirements.txt --user --process-dependency-links
 python setup.py install --user
 ```
+
+This will download and build the various dependency you might not already have installed. 
+
+Do note though that for convenience, this will build a version of spams for which I have deactivated openmp support on Mac OSX only for simplicity of compiling. So, if you would like to use spams in another project which might take advantage of its multi-threading capability (nlsam is using python multiprocessing, so it does not cause any performance hit in our case), be sure to install the [original version](http://spams-devel.gforge.inria.fr/downloads.html) along with an openmp enabled compiler.
 
 Now you can run the main nlsam_denoising script from your terminal, see the [example](https://github.com/samuelstjean/nlsam/tree/master/example) for guidelines.
 
