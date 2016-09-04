@@ -25,9 +25,15 @@ pip install -r requirements.txt --user --process-dependency-links
 python setup.py install --user
 ```
 
-This will download and build the various dependency you might not already have installed. 
+This will download and build the various dependencies you might not already have installed. 
 
-Do note though that for convenience, this will build a version of spams for which I have deactivated openmp support on Mac OSX only for simplicity of compiling. So, if you would like to use spams in another project which might take advantage of its multi-threading capability (nlsam is using python multiprocessing, so it does not cause any performance hit in our case), be sure to install the [original version](http://spams-devel.gforge.inria.fr/downloads.html) along with an openmp enabled compiler.
+## Spams and openmp support
+
+Do note though that for convenience, this will build a version of spams for which I have deactivated openmp support on Mac OSX only for simplicity of compiling. You can also grab some [wheel files](https://github.com/samuelstjean/spams-python/releases/tag/0.1) instead of compiling spams if you prefer.
+
+So, if you would like to use spams in another project which might take advantage of its openmp multi-threading capability (nlsam is using python multiprocessing, so it does not cause any performance hit in our case), be sure to install the [original version](http://spams-devel.gforge.inria.fr/downloads.html) along with an openmp enabled compiler.
+
+## Running nlsam
 
 Now you can run the main nlsam_denoising script from your terminal, see the [example](https://github.com/samuelstjean/nlsam/tree/master/example) for guidelines.
 
