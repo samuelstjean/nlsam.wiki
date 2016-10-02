@@ -4,9 +4,9 @@ As I unfortunately do not own a mac for testing, here are some guidelines which 
 
 ## Python prerequisite
 
-+ While some versions come with their own python, it seems [discouraged to use it](https://github.com/MacPython/wiki/wiki/Which-Python) and people suggest to use another distribution. For example, [Anaconda](https://www.continuum.io/downloads#_macosx) will get you an easy way to install it.
++ While some Mac Os versions come with their own python, it seems [discouraged to use it](https://github.com/MacPython/wiki/wiki/Which-Python) and people suggest to use another distribution. For example, [Anaconda](https://www.continuum.io/downloads#_macosx) will get you an easy way to install it.
 
-+ You will also need a compiler (which might already be installed). If not, people suggest getting [XCode](https://developer.apple.com/xcode/download/) from the app store. Installing homebrew will also install the command line version of XCode at the same time, so you might just skip directly to the next step as it seems ot be sufficient.
++ You will also need a compiler (which might already be installed). If not, people suggest getting [XCode](https://developer.apple.com/xcode/download/) from the app store. Installing homebrew will also install the command line version of XCode at the same time, so you might just skip directly to the next step as it seems to be sufficient.
 
 ## Installing the GNU Scientific Library (GSL)
 
@@ -16,7 +16,27 @@ As I unfortunately do not own a mac for testing, here are some guidelines which 
 brew install gsl
 ~~~  
 
-## Installing nlsam
+## Spams and openmp support
+
+### The easy way, using wheel files without openmp
+
+For convenience, I built a version of spams for which I have _deactivated_ openmp support on Mac OSX as it is not supported out of the box. You can grab some [wheel files](https://github.com/samuelstjean/spams-python/releases/tag/0.1) instead of compiling spams if you prefer. This is the same version as if you would build it as downloaded from the requirements.txt with pip.  
+
+While it seems strange to remove openmp support, it is not supported out of the box by clang < 3.8 and you need to build your own compiler for that. As NLSAM is using python multiprocessing instead, it is thus not directly needed and deactivated for simplicity. 
+
+### The proper way, building spams with openmp support
+
+So, if you would like to use spams in another project which might take advantage of its openmp multi-threading capability (NLSAM is using python multiprocessing, so it does not cause any performance hit in our case), be sure to install the [original version](http://spams-devel.gforge.inria.fr/downloads.html) along with an openmp enabled compiler.
+
+As of October 2016, clang 3.8 does support openmp, so it could be used if your Mac OSX version comes with it already. If it is not the case, you can install an openmp enabled version of gcc through brew such as
+
+~~~bash
+brew install /homebrew/version/gcc5 --without-multilib
+~~~  
+
+Here I use gcc5 as gcc6 was giving me segfaults when compiling with it, but the important part is the --without-multilib. Do note that compiling gcc takes around 45 minutes, and you will need to play around with environment variables and PATH, so I suggest to go for the easy way if you don't feel confortable playing around in the terminal. 
+
+## Installing NLSAM
 
 Get a [release archive](https://github.com/samuelstjean/nlsam/releases) and run at the root of the folder.
 
@@ -26,12 +46,6 @@ python setup.py install --user
 ```
 
 This will download and build the various dependencies you might not already have installed. 
-
-## Spams and openmp support
-
-Do note though that for convenience, this will build a version of spams for which I have deactivated openmp support on Mac OSX only for simplicity of compiling. You can also grab some [wheel files](https://github.com/samuelstjean/spams-python/releases/tag/0.1) instead of compiling spams if you prefer.
-
-So, if you would like to use spams in another project which might take advantage of its openmp multi-threading capability (nlsam is using python multiprocessing, so it does not cause any performance hit in our case), be sure to install the [original version](http://spams-devel.gforge.inria.fr/downloads.html) along with an openmp enabled compiler.
 
 ## Running nlsam
 
