@@ -18,13 +18,24 @@ brew install gsl
 
 ## Spams and openmp support
 
-### The easy way, using wheel files without openmp
+### A. The easy way, using wheel files without openmp
 
-For convenience, I built a version of spams for which I have _deactivated_ openmp support on Mac OSX as it is not supported out of the box. You can grab some [wheel files](https://github.com/samuelstjean/spams-python/releases/tag/0.1) instead of compiling spams if you prefer. This is the same version as if you would build it as downloaded from the requirements.txt with pip.  
+For convenience, I built a version of spams for which I have _deactivated_ openmp support on Mac OSX as it is not supported out of the box. 
+
++ For python 2.7
+~~~bash
+pip install https://github.com/samuelstjean/spams-python/releases/download/0.1/spams-2.5-cp27-cp27m-macosx_10_6_x86_64.whl
+~~~  
++ For python 3.5
+~~~bash
+pip install https://github.com/samuelstjean/spams-python/releases/download/0.1/spams-2.5-cp35-cp35m-macosx_10_6_x86_64.whl
+~~~
+
+This is the same version as if you would build it as downloaded from the requirements.txt with pip.  
 
 While it seems strange to remove openmp support, it is not supported out of the box by clang < 3.8 and you need to build your own compiler for that. As NLSAM is using python multiprocessing instead, it is thus not directly needed and deactivated for simplicity. 
 
-### The proper way, building spams with openmp support
+### B. The proper way, building spams with openmp support
 
 So, if you would like to use spams in another project which might take advantage of its openmp multi-threading capability (NLSAM is using python multiprocessing, so it does not cause any performance hit in our case), be sure to install the [original version](http://spams-devel.gforge.inria.fr/downloads.html) along with an openmp enabled compiler.
 
