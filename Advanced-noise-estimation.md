@@ -31,7 +31,7 @@ little relevant signal and mostly contribute noise.
 
 This means that during the k-space reconstruction, the signal
 contribution from these coils will get thrown away, and thus the number of effectively used coils will vary per region and will be lower than the number of coils on you receiver array. Add noise correlation into that 
-due to electrical interference and proximity of your receiver elements, and you are looking at some (hard ot figure out) distribution which is different from what you expect according to the theory.
+due to electrical interference and proximity of your receiver elements, and you are looking at some (hard to figure out) distribution which is different from what you expect according to the theory.
 
 ### What other people suggest
 
@@ -44,8 +44,11 @@ with a 12 channels head coils N=4 [5] \(that's what we use in Sherbrooke also
 for the 1.5T Siemens scanner with a 12 channels head coil\)
 works well and for a 32 channels head coils [6], a value around N=9 seems to work
 (remember that N varies spatially, but it seems to be fairly homogeneous/vary slowly).
+
 The authors of [7] also indicates that in
 the worst case, using N=1 for Rician noise is better than doing nothing.
+
+Same observation from [8] in real data; they fitted the background distribution and found out that for a sum of square (SoS) reconstruction with 12 coils, N = 3.76 ± 0.07 in 5 subjects (well, it should be an integer since it represents the number of degrees of freedom, so let's say N=4). As expected, it is much lower than 12 because of the correlation in each adjacent coils and produces DTI metrics (FA, MD, RD, AD) with a stronger bias than an adaptive combine (N = 1.03 ± 0.01) reconstruction.
 
 ### Take home message
 
@@ -81,3 +84,5 @@ IEEE Transactions on Medical Imaging
 [7] Becker, S. M. A., Tabelow, K., Mohammadi, S., Weiskopf, N., & Polzehl, J. (2014).
 Adaptive smoothing of multi-shell diffusion weighted magnetic resonance data by msPOAS.
 NeuroImage
+
+[8] Ken Sakaie, Mark Lowe, Retrospective correction of bias in diffusion tensor imaging arising from coil combination mode, Magnetic Resonance Imaging, Volume 37, April 2017
