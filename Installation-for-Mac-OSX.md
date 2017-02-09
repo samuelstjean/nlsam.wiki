@@ -58,7 +58,7 @@ python setup.py install --user
 
 This will download and build the various dependencies you might not already have installed. 
 
-## Running nlsam
+## Running NLSAM
 
 Now you can run the main nlsam_denoising script from your terminal, see the [example](https://github.com/samuelstjean/nlsam/tree/master/example) for guidelines.
 
