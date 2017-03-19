@@ -7,18 +7,18 @@ but should give the interested reader a feeling of what is happening and why.
 ### The problem
 
 Noise estimation in MR highly depends on
-the reconstruction algorithm implemented by your vendor [1]. Unfortunately,
+the reconstruction algorithm implemented by your vendor (*Dietrich et al.*). Unfortunately,
 due to interference between adjacent receiver coils as used in modern parallel imaging
 (i.e. pretty much always unless you are doing fancy specialized acquisitions),
 the real noise distribution is slightly different than a pure Rician or
-Noncentral chi distribution [2,3]. 
+Noncentral chi distribution (*Aja-Fernandez et al., Constantinides et al.*). 
 
 It is still possible to estimate the distribution,
 but the values of the 'standard deviation' and degrees of freedom of that distribution
 depends on the parameters of the acquisition (i.e. SENSE maps, GRAPPA weights),
 which are probably hard to acquire if you do not have a friendly MR physicist at hand
 (they are always nice guys anyway, so don't be afraid to ask for help).
-The authors of [2] still offer a way to do a blind estimation of these values for
+The authors of (*Aja-Fernandez et al.*) still offer a way to do a blind estimation of these values for
 those interested to dig a bit more.
 
 ### Why it is hard to find a surefire correction method
@@ -35,20 +35,20 @@ due to electrical interference and proximity of your receiver elements, and you 
 
 ### What other people suggest
 
-The authors of [4] also provided another way to estimate those
+The authors of (*Veraart et al.*) also provided another way to estimate those
 relevant parameters based on constructing synthetic noise maps for those
 interested in trying another method.
 
 As a final tl;dr advice, some other studies have found that for GRAPPA reconstruction,
-with a 12 channels head coils N=4 [5] \(that's what we use in Sherbrooke also
+with a 12 channels head coils N=4 (*Brion et al.*) \(that's what we use in Sherbrooke also
 for the 1.5T Siemens scanner with a 12 channels head coil\)
-works well and for a 32 channels head coils [6], a value around N=9 seems to work
+works well and for a 32 channels head coils (*Varadarajan et al.*), a value around N=9 seems to work
 (remember that N varies spatially, but it seems to be fairly homogeneous/vary slowly).
 
-The authors of [7] also indicates that in
+The authors of (*Becker et al.*) also indicates that in
 the worst case, using N=1 for Rician noise is better than doing nothing.
 
-Same observation from [8] in real data; they fitted the background distribution and found out that for a sum of square (SoS) reconstruction with 12 coils, N = 3.76 ± 0.07 in 5 subjects (well, it should be an integer since it represents the number of degrees of freedom, so let's say N=4). As expected, it is much lower than 12 because of the correlation in each adjacent coils and produces DTI metrics (FA, MD, RD, AD) with a stronger bias than an adaptive combine (N = 1.03 ± 0.01) reconstruction.
+Same observation from (*Sakaie et al.*) in real data; they fitted the background distribution and found out that for a sum of square (SoS) reconstruction with 12 coils, N = 3.76 ± 0.07 in 5 subjects (well, it should be an integer since it represents the number of degrees of freedom, so let's say N=4). As expected, it is much lower than 12 because of the correlation in each adjacent coils and produces DTI metrics (FA, MD, RD, AD) with a stronger bias than an adaptive combine (N = 1.03 ± 0.01) reconstruction.
 
 ### Take home message
 
@@ -58,31 +58,31 @@ your receiver coil due to the way MRI scanners reconstruct and combine images.
 
 ## References
 
-[1] Dietrich, O., Raya, J. G., Reeder, S. B., Ingrisch, M., Reiser, M. F., & Schoenberg, S. O. (2008).
-Influence of multichannel combination, parallel imaging and other reconstruction
-techniques on MRI noise characteristics. Magnetic Resonance Imaging
-
-[2] Aja-Fernandez, S., Vegas-Sanchez-Ferrero, G., Tristan-Vega, A., 2014.
+Aja-Fernandez, S., Vegas-Sanchez-Ferrero, G., Tristan-Vega, A., 2014.
 Noise estimation in parallel MRI: GRAPPA and SENSE.
 Magnetic resonance imaging
 
-[3] Constantinides, C. D., Atalar, E., & McVeigh, E. R. (1997). Signal-to-Noise Measurements in Magnitude Images from NMR Phased Arrays. Magnetic Resonance in Medicine, 38(5), 852–857.
+Becker, S. M. A., Tabelow, K., Mohammadi, S., Weiskopf, N., & Polzehl, J. (2014).
+Adaptive smoothing of multi-shell diffusion weighted magnetic resonance data by msPOAS.
+NeuroImage
 
-[4] Veraart, J., Rajan, J., Peeters, R. R., Leemans, A., Sunaert, S., & Sijbers, J. (2013).
-Comprehensive framework for accurate diffusion MRI parameter estimation.
-Magnetic Resonance in Medicine
-
-[5] Brion, V., Poupon, C., Riff, O., Aja-Fernández, S., Tristán-Vega, A., Mangin, J.-F., Le Bihan D, Poupon, F. (2013).
+Brion, V., Poupon, C., Riff, O., Aja-Fernández, S., Tristán-Vega, A., Mangin, J.-F., Le Bihan D, Poupon, F. (2013).
 Noise correction for HARDI and HYDI data obtained with multi-channel coils and sum
 of squares reconstruction: an anisotropic extension of the LMMSE.
 Magnetic Resonance Imaging
 
-[6] Varadarajan, D., & Haldar, J. (2015).
+Constantinides, C. D., Atalar, E., & McVeigh, E. R. (1997). Signal-to-Noise Measurements in Magnitude Images from NMR Phased Arrays. Magnetic Resonance in Medicine, 38(5), 852–857.
+
+Dietrich, O., Raya, J. G., Reeder, S. B., Ingrisch, M., Reiser, M. F., & Schoenberg, S. O. (2008).
+Influence of multichannel combination, parallel imaging and other reconstruction
+techniques on MRI noise characteristics. Magnetic Resonance Imaging
+
+Sakaie, M. & Lowe, M., Retrospective correction of bias in diffusion tensor imaging arising from coil combination mode, Magnetic Resonance Imaging, Volume 37, April 2017
+
+Varadarajan, D., & Haldar, J. (2015).
 A Majorize-Minimize Framework for Rician and Non-Central Chi MR Images.
 IEEE Transactions on Medical Imaging
 
-[7] Becker, S. M. A., Tabelow, K., Mohammadi, S., Weiskopf, N., & Polzehl, J. (2014).
-Adaptive smoothing of multi-shell diffusion weighted magnetic resonance data by msPOAS.
-NeuroImage
-
-[8] Ken Sakaie, Mark Lowe, Retrospective correction of bias in diffusion tensor imaging arising from coil combination mode, Magnetic Resonance Imaging, Volume 37, April 2017
+Veraart, J., Rajan, J., Peeters, R. R., Leemans, A., Sunaert, S., & Sijbers, J. (2013).
+Comprehensive framework for accurate diffusion MRI parameter estimation.
+Magnetic Resonance in Medicine
