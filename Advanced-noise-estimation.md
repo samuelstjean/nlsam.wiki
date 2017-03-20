@@ -56,6 +56,8 @@ In all cases, the take home message would be that estimating the real value for 
 is still challenging, but it will most likely be lower than the number of coils present on 
 your receiver coil due to the way MRI scanners reconstruct and combine images.
 
+From my personal recommendations (well, don't quote me too much on it though), a good rule of thumb would be for 12 coils -> N=4, for 32 coils -> N=8 and for 64 coils (which are separated as a 24 coils for the upper part and 40 coils for the lower part), I would try out N=6 as dictated by the upper part, N=4 if it does not produce satisfactory results. 
+
 ## References
 
 Aja-Fernandez, S., Vegas-Sanchez-Ferrero, G., Tristan-Vega, A., 2014.
