@@ -7,5 +7,5 @@ This version works both for python 2 and python 3 and is the one fetched by the 
 You can build and install it with
 
 ~~~bash
-pip install https://github.com/samuelstjean/spams-python/releases/download/0.1/spams-python-v2.5-python3.zip --user
+pip install https://github.com/samuelstjean/spams-python/releases/download/0.1/spams-2.6.zip --user
 ~~~
