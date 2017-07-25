@@ -1,6 +1,10 @@
 # Installation for Mac OSX
 
-As I unfortunately do not own a mac for testing, here are some guidelines which might help you get started.
+You have two options
+
++ Easy way - Use the binary release for Mac, no installation needed and perfect for trying it out quickly on your data. https://github.com/samuelstjean/nlsam/releases
+
++ Build from source with the instructions below. These steps will walk you through getting homebrew, python and a few other things, but will let you easily use a non-released version and other fancy features. 
 
 ## Python prerequisite
 
@@ -26,6 +30,7 @@ For convenience, I built a version of spams for which I have _deactivated_ openm
 ~~~bash
 pip install https://github.com/samuelstjean/spams-python/releases/download/0.1/spams-2.5-cp27-cp27m-macosx_10_6_x86_64.whl
 ~~~  
+
 + For python 3.5
 ~~~bash
 pip install https://github.com/samuelstjean/spams-python/releases/download/0.1/spams-2.5-cp35-cp35m-macosx_10_6_x86_64.whl
@@ -46,6 +51,14 @@ brew install /homebrew/version/gcc5 --without-multilib
 ~~~  
 
 Here I use gcc5 as gcc6 was giving me segfaults when compiling with it, but the important part is the --without-multilib. Do note that compiling gcc takes around 45 minutes, and you will need to play around with environment variables and PATH, so I suggest to go for the easy way if you don't feel confortable playing around in the terminal. 
+
+## Heads up - is your installation much slower than you'd expect?
+
+It seems that sometimes, depending on how you install it, numpy links to a really slow blas library instead of the system one, presumably when installed from older wheel builds. 
+
+If you suspect this is the case (as in 4-10x slower than on another comparable computer), try out the example dataset and the binary build (see the very first point at the top of this page) against your current install, which should use the highly optimized system BLAS.
+
+If it runs much faster, then your current installation of numpy might be using a slow(er) BLAS implementation, in which case upgrading to a newer version might help solve the problem. This also seems to only be valid for OSX 10.9 and later though (according to internet).
 
 ## Installing NLSAM
 
