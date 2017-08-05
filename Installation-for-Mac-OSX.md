@@ -4,18 +4,22 @@ You have two options
 
 + Easy way - Use the binary release for Mac, no installation needed and perfect for trying it out quickly on your data. https://github.com/samuelstjean/nlsam/releases
 
-+ Build from source with the instructions below. These steps will walk you through getting homebrew, python and a few other things, but will let you easily use a non-released version and other fancy features. 
++ Build from source with the instructions below. These steps will walk you through getting either [Anaconda](https://www.continuum.io/downloads#_macosx) or [Homebrew](http://brew.sh/), python and a few other things, but will let you easily use a non-released version and other fancy features. Do note that the anaconda way is faster as using brew requires you to build some stuff, which takes around 45 minutes.
 
 ## Python prerequisite
 
 + While some Mac Os versions come with their own python, it seems [discouraged to use it](https://github.com/MacPython/wiki/wiki/Which-Python) and people suggest to use another distribution. For example, [Anaconda](https://www.continuum.io/downloads#_macosx) will get you an easy way to install it.
 
-+ You will also need a compiler (which might already be installed). If not, people suggest getting [XCode](https://developer.apple.com/xcode/download/) from the app store. Installing homebrew will also install the command line version of XCode at the same time, so you might just skip directly to the next step as it seems to be sufficient.
++ You will also need a compiler (which might already be installed). If not, people suggest getting [XCode](https://developer.apple.com/xcode/download/) from the app store. Installing [Homebrew](http://brew.sh/) will also install the command line version of XCode at the same time, so you might just skip directly to the next step as it seems to be sufficient.
 
 ## Installing the GNU Scientific Library (GSL)
 
-+ The easiest way is to install it using [Homebrew](http://brew.sh/) by running
++ The easiest way is to install it using either [Homebrew](http://brew.sh/) or [Anaconda](https://www.continuum.io/downloads#_macosx) by running
 
+~~~bash
+conda install gsl
+~~~
+or
 ~~~bash
 brew install gsl
 ~~~  
@@ -24,7 +28,7 @@ brew install gsl
 
 ### A. The easy way, using wheel files without openmp
 
-For convenience, I built a version of spams for which I have _deactivated_ openmp support on Mac OSX as it is not supported out of the box. 
+For convenience, I built a version of spams for which I have _deactivated_ openmp support on Mac OSX as it is not supported out of the box. However, it will most likely result in a slower overall version of spams and is therefore recommended to build it yourself to get the fastest version possible.
 
 + For python 2.7
 ~~~bash
@@ -38,19 +42,37 @@ pip install https://github.com/samuelstjean/spams-python/releases/download/0.1/s
 
 This is the same version as if you would build it as downloaded from the requirements.txt with pip.  
 
-While it seems strange to remove openmp support, it is not supported out of the box by clang < 3.8 and you need to build your own compiler for that. As NLSAM is using python multiprocessing instead, it is thus not directly needed and deactivated for simplicity. 
+While it seems strange to remove openmp support, it is not supported out of the box by Apple's clang and you need to use another compiler for that. As NLSAM is using python multiprocessing instead, it is thus not directly needed and deactivated for simplicity. 
 
 ### B. The proper way, building spams with openmp support
 
-So, if you would like to use spams in another project which might take advantage of its openmp multi-threading capability (NLSAM is using python multiprocessing, so it does not cause any performance hit in our case), be sure to install the [original version](http://spams-devel.gforge.inria.fr/downloads.html) along with an openmp enabled compiler.
+So, if you would like to use spams in another project which might take advantage of its openmp multi-threading capability, be sure to install the [original version](http://spams-devel.gforge.inria.fr/downloads.html) along with an openmp enabled compiler.
 
-As of October 2016, clang 3.8 does support openmp, so it could be used if your Mac OSX version comes with it already. If it is not the case, you can install an openmp enabled version of gcc through brew such as
+As of October 2016, clang 3.8 does support openmp, so it could be used if your Mac OSX version comes with it already. If it is not the case, you can install an openmp enabled version of gcc through anaconda or homebrew
 
 ~~~bash
-brew install /homebrew/version/gcc5 --without-multilib
+conda install gcc
+~~~  
+or
+~~~bash
+brew install gcc --without-multilib
 ~~~  
 
-Here I use gcc5 as gcc6 was giving me segfaults when compiling with it, but the important part is the --without-multilib. Do note that compiling gcc takes around 45 minutes, and you will need to play around with environment variables and PATH, so I suggest to go for the easy way if you don't feel confortable playing around in the terminal. 
+Do note that compiling gcc when using homebrew takes around 45 minutes, so I suggest to go for anaconda or the easy way if you don't feel confortable playing around in the terminal. 
+
+Now you can install spams with openmp support. Download this archive https://github.com/samuelstjean/spams-python/releases/download/0.1/spams-2.6.zip and edit the setup.py, commenting line 19 to 21 at the top in order to reactivate openmp support
+
+~~~python
+#if osname.startswith("macosx"):
+#    cc_flags = ['-fPIC','-w'] # I deactivated -fopenmp as it does not work on clang by default
+#    link_flags = ['']
+~~~
+
+And now it can finally be installed by running inside the spams folder 
+
+~~~bash
+python setup.py install
+~~~  
 
 ## Heads up - is your installation much slower than you'd expect?
 
